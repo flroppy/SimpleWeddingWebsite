@@ -1,0 +1,103 @@
+/* styling for text that goes under headings */
+/* Fix tacit defaults */
+@media (max-width: 1024px) {
+  table thead {
+    display: table-header-group;
+  }
+}
+@media (max-width: 1024px) {
+  table tr {
+    display: table-row;
+  }
+}
+@media (max-width: 1024px) {
+  table tr th {
+    border-bottom: .135em black solid;
+    display: table-cell;
+    box-sizing: border-box;
+  }
+}
+
+header { 
+    text-align: center;
+    padding-bottom: 0px;
+    font-family: sans-serif;
+}
+h1 {
+    margin-top: 0px;
+    font-weight:500;
+    font-family: sans-serif;
+    font-size:4em;
+    line-height:1em;
+}
+h2 {
+    font-weight:500;
+    font-family: sans-serif;
+}
+h3 {
+    font-size:1.15em;
+    font-weight:500;
+    font-family: sans-serif;
+}
+body {
+    padding: 0px;
+    background-color:#fff;
+    font:normal 400 normal 1rem/1.7rem sans-serif;
+    font-style: normal;
+}
+h1,h2,h3,h4,h5,h6{
+    color:#000056;
+}
+h2:first-of-type {
+    margin-top:0px;
+}
+footer {
+    text-align: center; 
+}
+
+article {
+    margin-top:1rem;
+    overflow:auto;
+    padding: 2rem;
+    border:none;
+}
+article:first-child {
+    margin-top:0px;
+}
+figcaption{
+    text-align:center;
+    line-height:1.1em;
+}
+figure { 
+    margin:3px;
+}
+.attribute {
+    color: #bbb;
+    font-size:.8em;
+}
+
+@media (max-width: 767px) {
+    aside {
+        float:none;
+        margin:auto;
+    }
+}
+
+img {
+    border-radius:5px;
+}
+
+/* Minimal form styling */
+.guest-entry {
+    margin-top: 1rem;
+    padding: 0.5rem;
+    border-left: 3px solid #000056;
+}
+
+.guest-entry h3 {
+    margin-top: 0;
+}
+
+input[type="checkbox"] + label, input[type="radio"] + label {
+    vertical-align: top;
+}

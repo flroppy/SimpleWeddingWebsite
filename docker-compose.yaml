@@ -1,0 +1,16 @@
+services:
+  node:
+    build: .
+    container_name: wedding_website
+    ports:
+      - ${PORT:-3000}:3000
+    volumes:
+      - ./config:/app/config
+    environment:
+      - SMTP_HOST=${SMTP_HOST:-smtp.example.com}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_SECURE=${SMTP_SECURE:-false}
+      - EMAIL_USER=${EMAIL_USER:-your-email@example.com}
+      - EMAIL_PASS=${EMAIL_PASS:-your-password}
+      - NOTIFICATION_EMAIL=${NOTIFICATION_EMAIL:-your-notification-email@example.com}
+      - EMAIL_FROM=${EMAIL_FROM:-your-from-email@example.com}

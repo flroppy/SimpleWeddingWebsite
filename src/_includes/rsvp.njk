@@ -1,0 +1,194 @@
+---
+layout: base.njk
+---
+
+<article>
+
+    {{ content | safe }}
+    
+    <noscript>This form doesn't work without javascript :(<br>If you'd like to still RSVP please email us!</noscript>
+    
+    <form action="/submit" method="POST">
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email" required><br>
+
+        <div class="attendance-choice">
+            <label>Will you be attending?</label>
+            <input type="radio" id="attending_yes" name="attending" value="yes" checked>
+            <label for="attending_yes">Yes</label>
+
+            <input type="radio" id="attending_no" name="attending" value="no">
+            <label for="attending_no">No</label>
+        </div>
+
+        <div id="attendingFields">
+            <label for="qty">Number of Guests:</label>
+            <input type="number" id="qty" name="qty" min="1" max="9" value="1" required><br>
+
+            <div id="guestFields">
+                <div class="guest-entry">
+                    <h3>Guest 1 Details</h3>
+                    <label for="guest1_name">Guest Name:</label>
+                    <input type="text" id="guest1_name" name="guest1_name" required><br>
+
+                    <input type="radio" id="age1_adult" name="age1" value="adult" checked="checked" onchange="update(1,this.value)" required>
+                    <label for="age1_adult">Adult</label>
+                    <input type="radio" id="age1_kid" name="age1" value="kid" onchange="update(1,this.value)">
+                    <label for="age1_kid">Child</label><br>
+
+                    <label for="guest1_food">Food Choice:</label>
+                    <select id="guest1_food" name="guest1_food" required></select><br>
+
+                    <script>
+                      const data = {
+                        adult: ['Surf', 'Turf', 'Surf & Turf'],
+                        kid: ['Chicken Fingers and Fries', 'Burger and Fries', 'Buttered Noodles and Broccoli']
+                      };
+
+                      function update(guest,val) {
+                        const dd = document.getElementById(`guest${guest}_food`);
+                        dd.innerHTML = '<option value="">Please Select</option>'+data[val].map(item => `<option value="${item}">${item}</option>`).join('');
+                      }
+
+                      update(1,'adult');
+                    </script>
+                    <label for="guest1_dietary">Dietary Restrictions or Notes (optional):</label>
+                    <input type="text" name="guest1_dietary" style="min-height:2rem;height:2rem"></textarea><br>
+                </div>
+            </div>
+        </div>
+
+        <div id="nonAttendingFields" style="display: none;">
+            <label for="regret_name">Your Name:</label>
+            <input type="text" id="regret_name" name="regret_name"><br>
+        </div>
+
+        <label for="message">Additional Notes (optional):</label><br>
+        <textarea id="message" name="message"></textarea><br>
+
+        <button type="submit">Submit RSVP</button>
+    </form>
+    <script>
+        // Function to autofill the form fields based on URL parameters if filled in
+        function autofillForm() {
+            const params = new URLSearchParams(window.location.search);
+
+            // Loop through all the parameters in the URL
+            params.forEach((value, key) => {
+                // Find the form field by the name or id that matches the parameter name
+                const field = document.querySelector(`[name="${key}"], [id="${key}"]`);
+                if (field) {
+                    // If it's a text, textarea, or select field, set its value
+                    if (field.tagName === 'TEXTAREA' || field.tagName === 'SELECT' ||
+                        field.type === 'text' || field.type === 'number' || field.type === 'email') {
+                        field.value = value;
+                    } else if (field.type === 'radio') {
+                        // For radio buttons, we need to check the one with matching value
+                        const radioInGroup = document.querySelector(`input[name="${key}"][value="${value}"]`);
+                        if (radioInGroup) {
+                            radioInGroup.checked = true;
+                            // Update display based on attendance choice
+                            if (key === 'attending') {
+                                toggleAttendanceFields(value);
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Function to toggle fields based on attendance choice
+        function toggleAttendanceFields(isAttending) {
+            const attendingFields = document.getElementById('attendingFields');
+            const nonAttendingFields = document.getElementById('nonAttendingFields');
+
+            if (isAttending === 'yes') {
+                attendingFields.style.display = 'block';
+                nonAttendingFields.style.display = 'none';
+
+                // Make attending fields required
+                document.getElementById('qty').required = true;
+                document.getElementById('guest1_name').required = true;
+                document.getElementById('guest1_food').required = true;
+                document.getElementById('age1_adult').required = true;
+
+                // Make non-attending fields not required
+                document.getElementById('regret_name').required = false;
+            } else {
+                attendingFields.style.display = 'none';
+                nonAttendingFields.style.display = 'block';
+
+                // Make attending fields not required
+                document.getElementById('qty').required = false;
+                document.getElementById('guest1_name').required = false;
+                document.getElementById('guest1_food').required = false;
+                document.getElementById('age1_adult').required = false;
+
+                // Make non-attending fields required
+                document.getElementById('regret_name').required = true;
+            }
+        }
+
+        // Function to dynamically add/remove guest fields based on quantity
+        function updateGuestFields() {
+            const qty = parseInt(document.getElementById('qty').value) || 1;
+            const guestFields = document.getElementById('guestFields');
+            const currentFields = guestFields.querySelectorAll('.guest-entry').length;
+
+            // Add fields if needed
+            if (qty > currentFields) {
+                for (let i = currentFields + 1; i <= qty; i++) {
+                    const guestDiv = document.createElement('div');
+                    guestDiv.className = 'guest-entry';
+                    guestDiv.innerHTML = `
+                        <h3>Guest ${i} Details</h3>
+                        <label for="guest${i}_name">Guest Name:</label>
+                        <input type="text" id="guest${i}_name" name="guest${i}_name" required><br>
+
+                        <input type="radio" id="age${i}_adult" name="age${i}" value="adult" onchange="update(${i},this.value)" checked="checked" required>
+                        <label for="age${i}_adult">Adult</label>
+                        <input type="radio" id="age${i}_kid" name="age${i}" value="kid" onchange="update(${i},this.value)">
+                        <label for="age${i}_kid">Child</label><br>
+
+                        <label for="guest${i}_food" >Food Choice:</label>
+                        <select id="guest${i}_food" name="guest${i}_food" required></select><br>
+
+                        <label for="guest${i}_dietary">Dietary Restrictions or Notes (optional):</label>
+                        <input type="text" id="guest${i}_dietary" name="guest${i}_dietary" style="min-height:2rem;height:2rem"></textarea><br>
+                     `;
+                    guestFields.appendChild(guestDiv);
+                    update(i,"adult")
+                }
+            }
+            // Remove fields if needed
+            else if (qty < currentFields) {
+                const entries = guestFields.querySelectorAll('.guest-entry');
+                for (let i = currentFields - 1; i >= qty; i--) {
+                    entries[i].remove();
+                }
+            }
+        }
+
+        // Set up event listeners
+        window.onload = function() {
+            autofillForm();
+            updateGuestFields(); // Initialize with default value
+
+            // Add event listener to quantity field
+            document.getElementById('qty').addEventListener('change', updateGuestFields);
+
+            // Add event listeners to attendance radio buttons
+            document.getElementById('attending_yes').addEventListener('change', function() {
+                toggleAttendanceFields('yes');
+            });
+
+            document.getElementById('attending_no').addEventListener('change', function() {
+                toggleAttendanceFields('no');
+            });
+
+            // Initialize attendance fields based on default selection
+            toggleAttendanceFields(document.querySelector('input[name="attending"]:checked').value);
+        };
+    </script>
+
+</article>

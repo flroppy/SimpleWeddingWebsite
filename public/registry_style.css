@@ -1,0 +1,87 @@
+h1 {
+    text-align: center;
+}
+
+.hidden {
+    display:none;
+}
+
+.claim-btn::after {
+    content:" ⯈";
+}
+.btn-active::after {
+    content:" ⯆";
+}
+
+.items-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    max-width:1200px;
+    margin:0 auto;
+}
+
+.item-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 20px;
+    width: 250px;
+    border-radius: 8px;
+/*    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);*/
+    text-align: center;
+    display: flex; /* Make the card a flex container */
+    flex-direction: column; /* Align children (form, image, text) in a column */
+ /*   justify-content: space-between;*/ /* Distribute space between items */
+    transition: transform 0.3s ease; /* Add smooth hover transition */
+}
+
+/*
+.item-card:hover {
+    transform: scale(1.05);
+}
+*/
+.item-card p  {
+margin-bottom:10px;
+}
+.item-card form {
+margin-bottom:0px;
+}
+
+.item-card form button {
+    margin-bottom:0px;
+}
+
+.item-card h2 {
+    margin-bottom: 10px;
+    margin-top:0px;
+}
+
+
+.item-photo {
+    margin-bottom: 0px;
+    border-radius: 8px;
+    height: 100%;
+}
+
+.image-container {
+    height:150px;
+}
+
+.claimed .item-photo {
+    filter: grayscale(100%) opacity(0.7); /* Grayscale and apply opacity */
+}
+
+.claimed {
+    background-color: #f5f5ff;
+    border-color: #f5f5ff;
+}
+
+.claimed h2 {
+color:#000;
+}
+
+.claimed form {
+    display: none;
+}
+

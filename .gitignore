@@ -1,0 +1,7 @@
+node_modules/
+_site/
+package-lock.json
+submissions.txt
+submissions.csv
+registry.csv
+.env

@@ -1,0 +1,23 @@
+{
+  "name": "SimpleWeddingWebsite",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "npx @11ty/eleventy --serve --watch",
+    "build": "npx @11ty/eleventy",
+    "server": "npx @11ty/eleventy && node server.js"
+  },
+  "keywords": [],
+  "author": "flroppy",
+  "license": "WTFPL",
+  "description": "Simple wedding website with RSVP and registry functionality.",
+  "dependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "body-parser": "^1.20.3",
+    "csv-parser": "^3.2.0",
+    "express": "^4.21.1",
+    "markdown-it": "^14.1.0",
+    "markdown-it-image-figures": "^2.1.1",
+    "nodemailer": "^6.10.1"
+  }
+}

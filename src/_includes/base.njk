@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {# This is the base template for the site-other templates extend this one #}
+
+    <meta charset="utf-8" />
+
+    {# Generated with https://gauger.io/fonticon/ #}
+    {# Text one generated with https://favicon.io/favicon-generator/ #}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>{{ title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="{{ description }}" />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yegor256/tacit@gh-pages/tacit-css-1.8.1.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/public/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/">home</a></li>
+                <li><a href="/registry">registry</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            {# Page or post content will appear here #}
+
+            {{ content | safe }}
+        </section>
+    </main>
+</body>
+
+</html>

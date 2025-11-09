@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Registry</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yegor256/tacit@gh-pages/tacit-css-1.8.1.min.css"/>
+    <link rel="stylesheet" href="/public/style.css">
+    <link rel="stylesheet" href="/public/registry_style.css">
+    <link rel="icon" type="image/png" href="/favicon.png" />
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/">home</a></li>
+                <li><a href="/registry">registry</a></li>
+            </ul>
+        </nav>
+    </header>
+<main>
+    <header>
+        <h1>Registry</h1>
+    </header>
+    <section>
+        <p>Since we'll be flying back it's preferred that items be shipped to our home address. The address will be included in the confirmation email after claiming the item.</p>
+        <p>Contributions to our honeymoon fund are also appreciated.</p>
+        <p>Please claim an item from the registry by entering your details below:</p>
+    </section>
+    <div class="items-container">
+        {% for item in registry %}
+            <div class="item-card {% if item.claimed == 'true' %}claimed{% endif %}">
+                <h2>{{ item.item_name }}</h2>
+
+                <!-- Display the image if it exists -->
+<div class="image-container">
+                {% if item.photo %}
+                    <img src="{{ item.photo }}" alt="{{ item.item_name }}" class="item-photo">
+                {% endif %}
+</div>
+
+                <p>{{ item.description }}</p>
+                <p class="item-price">${{ item.price | round(2) }} at <a href="{{ item.link }}">{{ item.store }}</a></p>
+
+                {% if item.claimed == 'true' %}
+                    <p><strong>This item has been claimed.</strong></p>
+                {% else %}
+                    <button type="button" class="claim-btn" id="btn-{{ loop.index }}" onclick="toggleForm('form-{{ loop.index }}');toggleButton('btn-{{ loop.index }}')">Claim Item</button>
+                    <form id="form-{{ loop.index }}" action="/mark-as-purchased" method="POST" class="claim-form hidden">
+                        <input type="hidden" name="item_name" value="{{ item.item_name }}">
+                        <input type="text" name="name" placeholder="Name" required>
+                        <input type="email" name="email" placeholder="Email" required>
+                        <button type="submit">Submit</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+<footer><p></p></footer>
+</main>
+
+<script>
+    function toggleForm(formId) {
+        const form = document.getElementById(formId);
+        form.classList.toggle('hidden');
+    }
+    function toggleButton(buttonId) {
+        const button = document.getElementById(buttonId);
+        button.classList.toggle('btn-active');
+    }
+</script>
+</body>
+</html>
